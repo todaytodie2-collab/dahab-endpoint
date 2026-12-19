@@ -1,1 +1,1 @@
-https://garbage-respondent-featuring-road.trycloudflare.com
+https://api.trycloudflare.com
