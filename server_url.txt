@@ -1,1 +1,1 @@
-https://relations-disclaimers-compete-criteria.trycloudflare.com
+https://api.trycloudflare.com
