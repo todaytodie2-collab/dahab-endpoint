@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#09090d">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="دهب TV">
+  <meta name="description" content="دهب TV — السينما معك، أينما كنت.">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <link rel="stylesheet" href="./styles.css">
+  <title>دهب TV | السينما معك</title>
+  <script defer src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="دهب TV الرئيسية"><span class="brand-mark">▶</span><span>دهب <b>TV</b><small>عالم يستحق المشاهدة</small></span></a>
+    <button class="icon-button" id="search-open" aria-label="ابحث عن عمل">⌕</button>
+  </header>
+  <main id="main">
+    <section class="hero" id="hero">
+      <span class="eyebrow">DAHAB ORIGINAL EXPERIENCE</span>
+      <h1>السينما معك.<br><em>في كل مكان.</em></h1>
+      <p>حكايات تستحق وقتك، وأعمال تختارها أنت.</p>
+      <a class="primary" href="#search">اكتشف ما تشاهده <span>←</span></a>
+      <span class="connection" id="connection" role="status">جارٍ الاتصال بدهب…</span>
+    </section>
+    <div id="notice" class="notice" role="status" hidden></div>
+    <section id="search-panel" class="search-panel" hidden>
+      <label for="search">كل الحكايات تبدأ ببحث</label>
+      <input id="search" type="search" placeholder="فيلم، مسلسل، أو عمل من ذكاء دهب…" autocomplete="off" enterkeyhint="search" maxlength="150">
+      <p id="search-status" class="muted" aria-live="polite"></p>
+      <div id="search-results" class="grid"></div>
+      <a id="request-work" class="secondary" hidden target="_blank" rel="noopener noreferrer">اطلب العمل من ذكاء دهب ✨</a>
+    </section>
+    <div id="home-sections"></div>
+    <section id="browse-panel" hidden><div class="section-heading"><h2 id="browse-title"></h2><span class="eyebrow">THE COLLECTION</span></div><div id="browse-items" class="grid"></div><button id="load-more" class="secondary">عرض المزيد</button></section>
+    <p class="install-hint">على الآيفون: مشاركة <span>↥</span> ثم «إضافة إلى الشاشة الرئيسية».</p>
+  </main>
+  <nav class="bottom-nav" aria-label="التنقل الرئيسي">
+    <a href="#home" data-page="home" aria-current="page"><span>⌂</span>الرئيسية</a>
+    <a href="#movies" data-page="movies"><span>▣</span>أفلام</a>
+    <a href="#series" data-page="series"><span>▤</span>مسلسلات</a>
+    <a href="#search" data-page="search"><span>⌕</span>بحث</a>
+  </nav>
+  <dialog id="details" aria-labelledby="detail-title">
+    <button class="close" id="details-close" aria-label="إغلاق التفاصيل">×</button>
+    <div id="detail-body"></div>
+  </dialog>
+  <dialog id="player" aria-labelledby="player-title">
+    <div class="player-heading"><h2 id="player-title">المشاهدة</h2><button class="icon-button" id="player-close" aria-label="إغلاق المشغل">×</button></div>
+    <video id="video" playsinline controls preload="metadata" crossorigin="anonymous" x-webkit-airplay="allow"></video>
+    <p id="player-status" role="status">جارٍ تجهيز أفضل سيرفر…</p>
+    <div class="player-actions"><button class="secondary" id="player-retry">إعادة المحاولة</button><button class="secondary" id="fullscreen">ملء الشاشة ↗</button><a class="primary" id="vlc" hidden>فتح في VLC (للآيفون)</a></div>
+    <p class="muted">إذا لم تعمل الصورة أو الصوت (MKV / AC3)، افتح الرابط في VLC. قد يتطلب التشغيل ضغطة على ▶.</p>
+  </dialog>
+  <noscript>يرجى تفعيل JavaScript لتصفح دهب TV.</noscript>
+</body>
+</html>
